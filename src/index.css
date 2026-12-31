@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sky-blue: #A9D5F5;
+  --color-sky-deep: #609CCB;
+  --color-cloud-white: #F8FAFC;
+  --color-warm-paper: #F7EBD5;
+  --color-paper-light: #FCF6E8;
+  --color-paper-shadow: #D8C8AD;
+  --color-sunset-gold: #F5C98A;
+  --color-evening-navy: #253B56;
+  --color-evening-deep: #1B2C41;
+  --color-soft-lavender: #D9D6ED;
+  --color-muted-slate: #56657A;
+  --color-ink: #223044;
+
+  --font-serif: "DM Serif Display", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", Georgia, cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #609CCB;
+    color: #253B56;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #609CCB 0%, #8FC3EA 45%, #A9D5F5 75%, #D9D6ED 100%);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #253B56;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle paper grain surface using SVG data URI (no external assets) */
+.paper-surface {
+  background-color: #F7EBD5;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 252, 244, 0.75) 0%, rgba(247, 235, 213, 0) 60%),
+    radial-gradient(ellipse at 85% 90%, rgba(216, 200, 173, 0.35) 0%, rgba(247, 235, 213, 0) 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  box-shadow:
+    0 2px 6px rgba(37, 59, 86, 0.08),
+    0 18px 44px -12px rgba(37, 59, 86, 0.22),
+    inset 0 0 0 1px rgba(216, 200, 173, 0.55);
+}
+
+.paper-ruled {
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 35px,
+      rgba(96, 156, 203, 0.14) 35px,
+      rgba(96, 156, 203, 0.14) 36px
+    );
+  background-position: 0 10px;
+}
+
+/* Smooth GPU-composited cloud drift animations */
+@keyframes cloudDriftSlow {
+  0% { transform: translate3d(-12%, 0, 0); }
+  50% { transform: translate3d(8%, -4px, 0); }
+  100% { transform: translate3d(-12%, 0, 0); }
+}
+
+@keyframes cloudDriftMed {
+  0% { transform: translate3d(10%, 0, 0); }
+  50% { transform: translate3d(-12%, 5px, 0); }
+  100% { transform: translate3d(10%, 0, 0); }
+}
+
+@keyframes cloudStream {
+  0% { transform: translate3d(-28%, 0, 0); }
+  100% { transform: translate3d(118%, 0, 0); }
+}
+
+@keyframes dustFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(14px, -24px, 0);
+    opacity: 0.65;
+  }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+@keyframes gentleBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+.cloud-drift-slow {
+  animation: cloudDriftSlow 58s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cloud-drift-med {
+  animation: cloudDriftMed 42s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cloud-stream-a {
+  animation: cloudStream 95s linear infinite;
+  will-change: transform;
+}
+
+.cloud-stream-b {
+  animation: cloudStream 130s linear infinite;
+  will-change: transform;
+}
+
+.dust-mote {
+  animation: dustFloat var(--duration, 14s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.sun-glow {
+  animation: sunPulse 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.gentle-bob {
+  animation: gentleBob 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Distant ambient flight path */
+@keyframes distantFlightLeftRight {
+  0% {
+    transform: translate3d(-14vw, 6vh, 0) rotate(-11deg) scale(0.85);
+    opacity: 0;
+  }
+  8% { opacity: 0.85; }
+  45% {
+    transform: translate3d(42vw, -3vh, 0) rotate(-7deg) scale(1);
+    opacity: 0.9;
+  }
+  88% { opacity: 0.85; }
+  100% {
+    transform: translate3d(114vw, -16vh, 0) rotate(-13deg) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes distantFlightRightLeft {
+  0% {
+    transform: translate3d(114vw, -2vh, 0) rotate(192deg) scale(0.78);
+    opacity: 0;
+  }
+  10% { opacity: 0.72; }
+  52% {
+    transform: translate3d(48vw, 6vh, 0) rotate(186deg) scale(0.92);
+    opacity: 0.8;
+  }
+  90% { opacity: 0.7; }
+  100% {
+    transform: translate3d(-16vw, -10vh, 0) rotate(196deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
+.distant-flight-ltr {
+  animation: distantFlightLeftRight var(--flight-duration, 32s) linear var(--flight-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.distant-flight-rtl {
+  animation: distantFlightRightLeft var(--flight-duration, 38s) linear var(--flight-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* 3D Perspective utilities for realistic paper folding */
+.perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cloud-drift-slow,
+  .cloud-drift-med,
+  .cloud-stream-a,
+  .cloud-stream-b,
+  .dust-mote,
+  .sun-glow,
+  .gentle-bob,
+  .distant-flight-ltr,
+  .distant-flight-rtl {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(248, 250, 252, 0.25);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 59, 86, 0.28);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 59, 86, 0.45);
+}

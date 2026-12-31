@@ -1,0 +1,6 @@
+{
+  "name": "AFTERWORDS",
+  "description": "Somewhere, someone will understand. Write unsent letters anonymously, fold them into paper airplanes, and release them into a shared sky.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
